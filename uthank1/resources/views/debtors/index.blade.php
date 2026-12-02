@@ -12,11 +12,11 @@
                 <caption class="sr-only">Debtor directory</caption>
                 <thead class="border-b border-stone-200 bg-stone-50 text-stone-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">
                     <tr>
-                        <th scope="col" class="px-5 py-3 font-semibold">Last Name</th>
-                        <th scope="col" class="px-5 py-3 font-semibold">First Name</th>
+                        <th scope="col" class="px-5 py-3 font-semibold">Debtor</th>
                         <th scope="col" class="px-5 py-3 font-semibold">Address</th>
                         <th scope="col" class="px-5 py-3 font-semibold">Phone Number</th>
-                        
+                        <th scope="col" class="px-5 py-3 text-right font-semibold">Credit Limit</th>
+                        <th scope="col" class="px-5 py-3 text-right font-semibold">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
@@ -42,6 +42,5 @@
                 </tbody>
             </table>
         </div>
-
-
+    </div>
 </x-layouts.app>

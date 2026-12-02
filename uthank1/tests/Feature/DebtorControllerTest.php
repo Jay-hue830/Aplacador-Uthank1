@@ -31,6 +31,37 @@ class DebtorControllerTest extends TestCase
             ->assertSeeText('No debtors to display.');
     }
 
+    public function test_guests_can_browse_loans_with_balance_and_a_debtor_action(): void
+    {
+        $this->withoutVite();
+        $debtorId = $this->insertDebtor();
+        $loanId = $this->insertLoan($debtorId, 'monthly');
+
+        DB::table('payment_schedules')->insert([
+            'loan_id' => $loanId,
+            'date' => '2026-02-01',
+            'payable' => 1250.50,
+            'principal' => 1000,
+            'interest' => 250.50,
+            'balance' => 1250.50,
+        ]);
+
+        $this->get(route('loans.index'))
+            ->assertOk()
+            ->assertSeeText('ID')
+            ->assertSeeText('Debtors')
+            ->assertSeeText('Type')
+            ->assertSeeText('Terms')
+            ->assertSeeText('Principal')
+            ->assertSeeText('Balance')
+            ->assertSeeText('Actions')
+            ->assertSeeText((string) $loanId)
+            ->assertSeeText('Ana Reyes')
+            ->assertSeeText('Monthly')
+            ->assertSeeText('₱1,250.50')
+            ->assertSee(route('debtors.show', $debtorId));
+    }
+
     public function test_guests_can_open_the_blank_debtor_page(): void
     {
         $this->withoutVite();
