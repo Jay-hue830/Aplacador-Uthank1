@@ -14,13 +14,13 @@ return new class extends Migration
         Schema::create('loans', function (Blueprint $table) {
             $table->id();
             $table->foreignId('debtor_id')->references('id')->on('debtors');
-            $table->string('type');//monthly, weekly, daily
+            $table->string('type');
             $table->decimal('principal', 10,2);
             $table->integer('terms');
             $table->float('interest_rate');
             $table->date('start_date');
             $table->date('end_date');
-            $table->string('status'); //applied, approved, closed
+            $table->string('status');
             $table->date('release_date');
             $table->string('remarks')->nullable();
             $table->timestamps();

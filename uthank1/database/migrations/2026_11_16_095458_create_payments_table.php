@@ -12,14 +12,23 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('payments', function (Blueprint $table) {
-            $table->id();
-            $table->integer('receipt_no')->unique();
-            $table->datetime('paid_at');
-            $table->string('method');//gcash, cash, maya, bank transfer
-            $table->decimal('amount', 10,2);
-            $table->string('payor');
-            $table->timestamps();
-        });
+              $table->id();
+              $table->foreignId('loan_id')->references('id')->on('loans');
+              $table->date('payment_date');
+              $table->string('or_no');
+              $table->string('payee');
+              $table->decimal('amount', 12, 2);
+              $table->timestamps();
+              });
+        // Schema::create('payments', function (Blueprint $table) {
+        //     $table->id();
+        //     $table->integer('receipt_no')->unique();
+        //     $table->datetime('paid_at');
+        //     $table->string('method');//gcash, cash, maya, bank transfer
+        //     $table->decimal('amount', 10,2);
+        //     $table->string('payor');
+        //     $table->timestamps();
+        // });
     }
 
     /**

@@ -27,6 +27,7 @@ class DebtorController extends Controller
 
         $loans = $debtor->loans()
             ->when($filterType !== null, fn ($query) => $query->where('type', $filterType))
+            ->orderByDesc('id')
             ->get();
 
         return view('debtors.show', compact('debtor', 'loans', 'filterType'));

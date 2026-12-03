@@ -220,7 +220,7 @@ class LendingDemoSeeder extends Seeder
             ->pluck('id', 'date')
             ->all();
 
-        $this->seedPayments($payor, $installments, $paidTerms, $scheduleIds);
+        $this->seedPayments($loanId, $payor, $installments, $paidTerms, $scheduleIds);
     }
 
     /**
@@ -228,7 +228,7 @@ class LendingDemoSeeder extends Seeder
      * @param  list<int>  $paidTerms
      * @param  array<string, int>  $scheduleIds
      */
-    private function seedPayments(string $payor, array $installments, array $paidTerms, array $scheduleIds): void
+    private function seedPayments(int $loanId, string $payor, array $installments, array $paidTerms, array $scheduleIds): void
     {
         $receiptGroups = array_map(fn (int $term): array => [$term], $paidTerms);
 
@@ -266,6 +266,10 @@ class LendingDemoSeeder extends Seeder
             }
 
             $receipts[] = [
+                'loan_id' => $loanId,
+                'payment_date' => substr($paidAt, 0, 10),
+                'or_no' => (string) $receipt,
+                'payee' => $payor,
                 'receipt_no' => $receipt,
                 'paid_at' => $paidAt,
                 'method' => $this->faker->randomElement(['cash', 'cash', 'cash', 'gcash', 'gcash', 'maya', 'bank transfer']),

@@ -18,7 +18,7 @@
                 <nav aria-label="Main navigation">
                     <div class="flex items-center gap-2">
                         <a href="{{ route('debtors.index') }}"
-                            @if (request()->routeIs('debtors.*')) aria-current="page" @endif
+                            @if (request()->routeIs('home', 'debtors.*')) aria-current="page" @endif
                             class="inline-flex rounded-lg px-4 py-2 text-sm font-semibold hover:bg-white/15 aria-[current=page]:bg-white/10">
                             Debtors
                         </a>
