@@ -1,0 +1,54 @@
+<x-layouts.app title="Debtors">
+    <div class="flex flex-col gap-5">
+        <div>
+            <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Debtors</h1>
+            <p class="mt-2 text-sm text-stone-600 dark:text-stone-400">
+                {{ number_format($debtors->total()) }} {{ Str::plural('debtor', $debtors->total()) }}
+            </p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-stone-200 bg-white dark:border-stone-800 dark:bg-stone-900">
+            <table class="w-full min-w-[760px] text-left text-sm">
+                <caption class="sr-only">Debtor directory</caption>
+                <thead class="border-b border-stone-200 bg-stone-50 text-stone-700 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300">
+                    <tr>
+                        <th scope="col" class="px-5 py-3 font-semibold">ID</th>
+                        <th scope="col" class="px-5 py-3 font-semibold">Name</th>
+                        <th scope="col" class="px-5 py-3 font-semibold">Address</th>
+                        <th scope="col" class="px-5 py-3 font-semibold">Phone</th>
+                        <th scope="col" class="px-5 py-3 text-right font-semibold">Credit Limit</th>
+                        <th scope="col" class="sticky right-0 bg-stone-50 px-5 py-3 text-right font-semibold shadow-[-8px_0_12px_-12px_rgba(0,0,0,0.35)] dark:bg-stone-900">Action</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-stone-200 dark:divide-stone-800">
+                    @forelse ($debtors as $debtor)
+                        <tr class="hover:bg-stone-50 dark:hover:bg-stone-800/50">
+                            <td class="px-5 py-4">{{ $debtor->id }}</td>
+                            <th scope="row" class="px-5 py-4 font-semibold">
+                                <a href="{{ route('debtors.show', $debtor) }}" class="text-teal-700 hover:underline dark:text-teal-300">
+                                    {{ $debtor->fname }} {{ $debtor->lname }}
+                                </a>
+                            </th>
+                            <td class="px-5 py-4">{{ $debtor->barangay }}, {{ $debtor->town }}, {{ $debtor->province }}</td>
+                            <td class="px-5 py-4">{{ $debtor->cell_no }}</td>
+                            <td class="px-5 py-4 text-right tabular-nums">₱{{ number_format($debtor->credit_limit, 2) }}</td>
+                            <td class="sticky right-0 bg-white px-5 py-4 text-right shadow-[-8px_0_12px_-12px_rgba(0,0,0,0.35)] dark:bg-stone-900">
+                                <a href="{{ route('debtors.show', $debtor) }}"
+                                    class="inline-flex rounded-md bg-teal-700 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500">
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="px-5 py-10 text-center text-stone-600 dark:text-stone-400">No debtors to display.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+        <div>
+            {{ $debtors->links() }}
+        </div>
+    </div>
+</x-layouts.app>
